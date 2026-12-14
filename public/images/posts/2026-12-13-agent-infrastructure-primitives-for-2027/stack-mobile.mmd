@@ -1,0 +1,27 @@
+%%{init: {"theme":"default","flowchart":{"wrappingWidth":400,"nodeSpacing":40,"rankSpacing":45,"padding":12}}}%%
+flowchart TB
+  USERS(["Users (phone)"])
+  STORE["<b>App store</b><br/>distribution + updates"]
+  CLIENT["<b>Thick client</b><br/>iOS / Android app"]
+  subgraph RT[" "]
+    direction TB
+    NET["<b>Networking</b><br/>CDN, load balancer"]
+    APP["<b>Application</b><br/>Rails, FastAPI, ..."]
+    subgraph STO["Storage"]
+      direction LR
+      PG[("Postgres")] ~~~ RD[("Redis")] ~~~ S3[("S3")]
+    end
+    NET --> APP --> STO
+    RTL["<b>Runtime:</b> Kubernetes, Docker, Render, Heroku"]
+    STO ~~~ RTL
+  end
+  STORE -. installs .-> CLIENT
+  USERS --> CLIENT --> NET
+  classDef net fill:#fff4e5,stroke:#d68a1a
+  classDef app fill:#eef4ff,stroke:#4a6fd6
+  classDef mob fill:#f3eaff,stroke:#7a3fd6
+  class NET net
+  class APP app
+  class STORE,CLIENT mob
+  classDef lbl fill:none,stroke:none
+  class RTL lbl

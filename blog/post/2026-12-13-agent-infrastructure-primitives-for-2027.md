@@ -156,6 +156,8 @@ Sometimes the best option for a box is open source ([LiteLLM](https://github.com
 
 See you in 2027.  Bring a bigger telemetry budget.
 
+_The diagrams in this post are made with [Mermaid](https://mermaid.js.org), and you are welcome to borrow them.  Here's the source for [the agent](/images/posts/2026-12-13-agent-infrastructure-primitives-for-2027/agent-anatomy.mmd), [the buzzwords](/images/posts/2026-12-13-agent-infrastructure-primitives-for-2027/agent-buzzwords.mmd), [the cloud stack](/images/posts/2026-12-13-agent-infrastructure-primitives-for-2027/stack-cloud.mmd), [the mobile stack](/images/posts/2026-12-13-agent-infrastructure-primitives-for-2027/stack-mobile.mmd), [the agent stack](/images/posts/2026-12-13-agent-infrastructure-primitives-for-2027/agent-stack.mmd), and [the expanded quadrants](/images/posts/2026-12-13-agent-infrastructure-primitives-for-2027/stack-expansion.mmd)._
+
 [^1]: Skills could arguably live in Context.  I chose to put them in Tools because they aren't pre-loaded into the context: the agent searches for the skills it needs, as it needs them, via tool calls.  It's a subtle distinction, and I could be wrong about it.
 
 [^2]: Some people call this an “Agent Factory”, but I’m wary of using that term - folks are arguing over the definition right now (Does it need to be self improving? Can it have a human in the loop?). I’m staying out of this fight for now.

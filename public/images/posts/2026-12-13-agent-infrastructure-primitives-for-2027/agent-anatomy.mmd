@@ -1,0 +1,15 @@
+%%{init: {"theme":"default","flowchart":{"wrappingWidth":400,"nodeSpacing":40,"rankSpacing":45,"padding":12}}}%%
+flowchart LR
+  subgraph AGENT["An agent"]
+    direction TB
+    LLM["LLM<br/>(decides what to do next)"]
+    MEM["Context<br/>(what the LLM gets to see)"]
+    HAR["Harness<br/>(the loop that runs it all)"]
+    TLS["Tools<br/>(how it touches the world)"]
+  end
+  HAR -- "context window" --> LLM
+  LLM -- "next step" --> HAR
+  MEM -- "prompt + history" --> HAR
+  HAR -- "tool calls" --> TLS
+  TLS -- "results" --> HAR
+  HAR -- "remember" --> MEM

@@ -1,0 +1,36 @@
+%%{init: {"theme":"default","flowchart":{"wrappingWidth":400,"nodeSpacing":40,"rankSpacing":50,"padding":12}}}%%
+flowchart TB
+    subgraph Q2["Context infra (Kubernetes)"]
+      direction TB
+      M1["<b>Networking</b><br/>load balancer"]
+      M2["<b>Application</b><br/>RAG + memory services"]
+      M3[("Storage<br/>Postgres, S3")]
+      M1 --> M2 --> M3
+    end
+    subgraph Q1["LLM infra (GPU clusters, hosted providers)"]
+      direction TB
+      L1["<b>Networking</b><br/>inference load balancer"]
+      L2["<b>Application</b><br/>model servers"]
+      L3[("Storage<br/>weights, caches")]
+      L1 --> L2 --> L3
+    end
+    subgraph Q4["Tools infra (Kubernetes, serverless)"]
+      direction TB
+      T1["<b>Networking</b><br/>load balancer"]
+      T2["<b>Application</b><br/>MCP servers + skills"]
+      T3[("Storage<br/>Postgres, token vault")]
+      T1 --> T2 --> T3
+    end
+    subgraph Q3["Harness infra (Kubernetes + sandbox VMs)"]
+      direction TB
+      H1["<b>Networking</b><br/>load balancer"]
+      H2["<b>Application</b><br/>harnesses"]
+      H3[("Storage<br/>sandbox disks")]
+      H1 --> H2 --> H3
+    end
+  L3 ~~~ H1
+  M3 ~~~ T1
+  classDef net fill:#fff4e5,stroke:#d68a1a
+  classDef app fill:#eef4ff,stroke:#4a6fd6
+  class L1,M1,H1,T1 net
+  class L2,M2,H2,T2 app
