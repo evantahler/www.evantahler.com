@@ -24,7 +24,8 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "feed": "^6.0.0",
-    "gray-matter": "^4.0.3"
+    "gray-matter": "^4.0.3",
+    "markdown-it-footnote": "^4.0.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.13",
