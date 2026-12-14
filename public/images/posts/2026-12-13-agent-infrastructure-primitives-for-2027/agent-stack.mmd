@@ -1,0 +1,60 @@
+%%{init: {"theme":"default","flowchart":{"wrappingWidth":400,"nodeSpacing":40,"rankSpacing":45,"padding":12}}}%%
+flowchart TB
+  ORCH["<b>Orchestrator</b> (always on, autoscaling)<br/>Starts, pauses, and resumes runs<br/>when the event bus wakes them"]
+  AGENT(("Agent"))
+  ORCH -- "runs" --> AGENT
+
+  subgraph Q1["LLM"]
+    direction TB
+    L1["<b>Infra</b><br/>Frontier +<br/>open-weight models"]
+    L2["<b>Networking</b><br/>LLM router<br/>(vendor-neutral)"]
+    L3["<b>Identity</b><br/>Per-agent keys,<br/>quota, spend"]
+    L1 ~~~ L2 ~~~ L3
+  end
+
+  subgraph Q2["Context"]
+    direction TB
+    M1["<b>Infra</b><br/>Shared memory (decaying),<br/>prompts + goals"]
+    M2["<b>Networking</b><br/>RAG / memory<br/>service"]
+    M3["<b>Identity</b><br/>Memory scoped by agent<br/>+ upstream permissions"]
+    M1 ~~~ M2 ~~~ M3
+  end
+
+  subgraph Q3["Harness"]
+    direction TB
+    H1["<b>Infra</b><br/>Harnesses + durable,<br/>resumable sandboxes"]
+    H2["<b>Networking</b><br/>Event bus<br/>(wakes runs)"]
+    H3["<b>Identity</b><br/>Agent accounts in<br/>systems of record"]
+    H1 ~~~ H2 ~~~ H3
+  end
+
+  subgraph Q4["Tools"]
+    direction TB
+    T1["<b>Infra</b><br/>MCP servers<br/>+ skills"]
+    T2["<b>Networking</b><br/>MCP gateway<br/>+ skills router"]
+    T3["<b>Identity</b><br/>Per-action credentials,<br/>governed skills"]
+    T1 ~~~ T2 ~~~ T3
+  end
+
+  subgraph OBS["Across all four"]
+    direction LR
+    O1[("Telemetry (OTel)")] --> O2["Meta-loops<br/>evals, memory analysis, tuning"]
+  end
+
+  AGENT --> Q1
+  AGENT --> Q2
+  AGENT --> Q3
+  AGENT --> Q4
+  Q1 ~~~ OBS
+  Q2 ~~~ OBS
+  Q3 ~~~ OBS
+  Q4 ~~~ OBS
+
+  classDef infra fill:#eef4ff,stroke:#4a6fd6
+  classDef net fill:#fff4e5,stroke:#d68a1a
+  classDef id fill:#eafbea,stroke:#2f9a3a
+  class L1,M1,H1,T1 infra
+  class L2,M2,H2,T2 net
+  class L3,M3,H3,T3 id
+  classDef orch fill:#f3eaff,stroke:#7a3fd6,stroke-width:2px
+  class ORCH orch
