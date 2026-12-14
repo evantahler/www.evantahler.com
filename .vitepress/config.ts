@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import footnote from "markdown-it-footnote";
 import type { Plugin, ViteDevServer } from "vite";
 import { defineConfig } from "vitepress";
 import llmstxt from "vitepress-plugin-llms";
@@ -143,6 +144,9 @@ gtag('config', 'G-VY35SQM9Y1');`,
   markdown: {
     theme: { light: "github-light", dark: "nord" },
     lineNumbers: true,
+    config: (md) => {
+      md.use(footnote);
+    },
   },
 
   themeConfig: {
