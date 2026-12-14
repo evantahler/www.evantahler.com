@@ -74,6 +74,13 @@ describe("blog post (/blog/post/<slug>)", () => {
       ).toBe(SAMPLE.meta.description);
     }
   });
+
+  it("emits Open Graph tags with an absolute og:image", () => {
+    const og = (p: string) =>
+      page.querySelector(`meta[property="${p}"]`)?.getAttribute("content");
+    expect(og("og:title")).toBe(SAMPLE.meta.title);
+    expect(og("og:image")).toMatch(/^https:\/\/www\.evantahler\.com\/images\//);
+  });
 });
 
 describe("blog post without canonical frontmatter", () => {
