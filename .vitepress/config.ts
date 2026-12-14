@@ -191,6 +191,45 @@ gtag('config', 'G-VY35SQM9Y1');`,
       pageData.frontmatter.head = pageData.frontmatter.head ?? [];
       pageData.frontmatter.head.push(["link", { rel: "canonical", href }]);
     }
+
+    // Open Graph / Twitter tags for link previews. `socialImage` (a 1200x630
+    // card) wins over the post's `image`; relative paths are made absolute.
+    const fm = pageData.frontmatter;
+    const ogTitle = fm.title ?? pageData.title ?? SITE_TITLE;
+    const ogDescription =
+      fm.description ?? pageData.description ?? SITE_DESCRIPTION;
+    const ogImagePath = fm.socialImage ?? fm.image;
+    const ogImage = ogImagePath
+      ? ogImagePath.startsWith("http")
+        ? ogImagePath
+        : `${SITE_URL}${ogImagePath}`
+      : undefined;
+    const isPost = path.startsWith("blog/post/");
+    fm.head = fm.head ?? [];
+    fm.head.push(
+      [
+        "meta",
+        { property: "og:type", content: isPost ? "article" : "website" },
+      ],
+      ["meta", { property: "og:site_name", content: SITE_TITLE }],
+      ["meta", { property: "og:title", content: ogTitle }],
+      ["meta", { property: "og:description", content: ogDescription }],
+      [
+        "meta",
+        {
+          property: "og:url",
+          content: fm.canonical ?? pageUrlFromRelativePath(path),
+        },
+      ],
+      ["meta", { name: "twitter:title", content: ogTitle }],
+      ["meta", { name: "twitter:description", content: ogDescription }],
+    );
+    if (ogImage) {
+      fm.head.push(
+        ["meta", { property: "og:image", content: ogImage }],
+        ["meta", { name: "twitter:image", content: ogImage }],
+      );
+    }
   },
 
   vite: {

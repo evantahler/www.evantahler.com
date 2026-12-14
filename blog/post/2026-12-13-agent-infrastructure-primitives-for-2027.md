@@ -8,6 +8,7 @@ description: >-
   those quadrants needs infrastructure, networking, and identity. Here's the
   stack that's emerging.
 image: /images/posts/2026-12-13-agent-infrastructure-primitives-for-2027/image.png
+socialImage: /images/posts/2026-12-13-agent-infrastructure-primitives-for-2027/social.png
 tags:
   - engineering
   - ai
@@ -141,6 +142,14 @@ The gateway is also a natural home for the skills router.  A skill is a packaged
 The Tools quadrant is where identity gets real, because this is where the agent borrows someone's access (potentially), integrates with other systems, and blends its permission model with “real” humans.  The gateway should fetch credentials per action, scoped to the run and to the human steering it, and get them from your identity provider rather than from a secrets file sitting in the sandbox.  Newer MCP authorization work, like enterprise-managed authorization and cross-app access, is about plugging all of this into the IdP you already have.  You can also use API keys for service accounts, and again, that shouldn’t ever be seen by the agent - the MCP gateway can hold and inject those credentials when needed.  Good MCP gateways separate the identity of the agent connecting to it from the identity of the tool call in the remote system.
 
 Skills belong to everyone, which is exactly why they need governance.  A skill is a set of instructions that an agent will follow with your credentials (via tools), so it deserves to be treated like code.  It should be versioned and changed through review, whether that history lives in a repo or in the control plane itself.  It should be scoped by role and org, so the skill that can touch production isn't loaded into every intern's session.  You should know where it came from, because provenance matters just as much for a skill as it does for a package from npm.  And it should be measured, so a change to a skill only ships when your evals say it actually made things better.
+
+## It's agents all the way down
+
+Here's the part I'm most excited about for 2027: every one of those quadrants is ripe for an agent of its own.  I've started calling this turtling, as in "it's turtles all the way down."  Once you have good infrastructure for running agents, the pieces of the agent stack start to look like great places to put more agents.
+
+Take the LLM router.  Today it's mostly rules: send this team's traffic to that model, and fall back to another when the first one is down.  In 2027 the router becomes an agent of its own.  It reads each request, compresses the context so you aren't paying for 200k tokens of stale history, and picks the cheapest model that can actually do the job.  The Context quadrant goes the same way, with refresh agents that keep the RAG index in sync with the Systems of Record, and compression agents that decide which memories are still worth keeping and let the rest decay.  And some tools are getting so complex that they already are agents - a "research this account" tool that plans, searches, and summarizes is a whole loop hiding behind a single tool call.
+
+Turtling is powerful, but it raises the stakes on everything above.  Each inner agent needs the same three things as the outer one: infrastructure to run on, a chokepoint to watch it, and an identity of its own.  A tool that is secretly an agent still has to act on behalf of the human who started the run, and its tokens and tool calls need to show up in the same trace as its parent's.  Skip that, and you end up with agents calling agents calling agents, and no way to tell which turtle made the mistake.
 
 ## Watching all four quadrants
 
